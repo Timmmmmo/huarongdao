@@ -2,245 +2,234 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>三国华容道</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
         }
 
         body {
-            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
-            background: linear-gradient(135deg, #1a0a0a 0%, #2d1810 50%, #1a0a0a 100%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            overflow: hidden;
-        }
-
-        .game-container {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
+            justify-content: center;
+            font-family: 'Microsoft YaHei', sans-serif;
             padding: 20px;
         }
 
-        .header {
-            text-align: center;
+        .game-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e94560;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
             margin-bottom: 20px;
         }
 
-        .title {
-            font-size: 42px;
-            font-weight: bold;
-            background: linear-gradient(180deg, #FFD700 0%, #FFA500 50%, #FF6B00 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
-            letter-spacing: 8px;
-            margin-bottom: 10px;
-        }
-
-        .level-info {
+        .stats-bar {
             display: flex;
-            justify-content: center;
-            gap: 30px;
+            gap: 20px;
             margin-bottom: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
-        .info-item {
-            background: linear-gradient(180deg, rgba(139, 69, 19, 0.8) 0%, rgba(101, 67, 33, 0.9) 100%);
+        .stat {
+            background: rgba(233, 69, 96, 0.2);
             padding: 8px 20px;
             border-radius: 20px;
-            border: 2px solid #8B4513;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 2px solid #e94560;
         }
 
-        .info-item span {
-            color: #FFD700;
-            font-size: 16px;
+        .stat-label {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .stat-value {
+            color: #e94560;
+            font-size: 20px;
             font-weight: bold;
         }
 
-        .info-item .value {
-            color: #FFF;
-            margin-left: 5px;
+        .stat.warning {
+            border-color: #ffa502;
         }
 
-        .board-wrapper {
-            position: relative;
-            background: linear-gradient(180deg, #4a2c0a 0%, #3d2409 50%, #2d1a06 100%);
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 
-                0 10px 40px rgba(0, 0, 0, 0.8),
-                inset 0 2px 0 rgba(255, 255, 255, 0.1),
-                inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-            border: 3px solid #8B4513;
+        .stat.warning .stat-value {
+            color: #ffa502;
         }
 
-        .board-decoration {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            background: radial-gradient(circle, #D4AF37 0%, #8B6914 100%);
-            border-radius: 50%;
-            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3);
+        .stat.danger {
+            border-color: #ff4757;
         }
 
-        .board-decoration.top-left { top: 8px; left: 8px; }
-        .board-decoration.top-right { top: 8px; right: 8px; }
-        .board-decoration.bottom-left { bottom: 8px; left: 8px; }
-        .board-decoration.bottom-right { bottom: 8px; right: 8px; }
+        .stat.danger .stat-value {
+            color: #ff4757;
+        }
+
+        .board-container {
+            background: linear-gradient(180deg, #53354a 0%, #3d2645 100%);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 3px solid #e94560;
+        }
 
         .board {
             position: relative;
             width: 280px;
             height: 350px;
-            margin: 0 auto;
-            background: linear-gradient(180deg, #2a1a05 0%, #1f1505 100%);
-            border-radius: 10px;
-            box-shadow: 
-                inset 0 5px 15px rgba(0, 0, 0, 0.8),
-                inset 0 -2px 5px rgba(255, 255, 255, 0.05);
-            border: 2px solid #5a3a1a;
+            background: #2d1b2e;
+            border-radius: 8px;
+            overflow: hidden;
         }
 
-        .exit-zone {
+        .exit-area {
             position: absolute;
-            bottom: -2px;
-            left: 50%;
-            transform: translateX(-50%);
+            bottom: 0;
+            left: 70px;
             width: 140px;
-            height: 20px;
-            background: linear-gradient(180deg, #1a0a00 0%, #0a0500 100%);
-            border-radius: 0 0 10px 10px;
-            border: 2px solid #5a3a1a;
-            border-top: none;
-        }
-
-        .exit-arrow {
-            position: absolute;
-            bottom: -35px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #FFD700;
-            font-size: 24px;
-            animation: bounce 1s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(-5px); }
+            height: 70px;
+            background: linear-gradient(180deg, rgba(233, 69, 96, 0.1) 0%, transparent 100%);
+            border-bottom: 3px dashed #e94560;
         }
 
         .piece {
             position: absolute;
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
             border-radius: 8px;
+            cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
             font-weight: bold;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-            user-select: none;
-            overflow: hidden;
-        }
-
-        .piece::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%, rgba(0, 0, 0, 0.2) 100%);
-            pointer-events: none;
+            font-size: 28px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+            will-change: transform;
         }
 
         .piece:hover {
-            transform: scale(1.02);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
             z-index: 100;
         }
 
         .piece:active {
-            transform: scale(0.98);
+            transform: scale(1.08);
+        }
+
+        .piece.selected {
+            z-index: 1000;
+            box-shadow: 0 12px 35px rgba(233, 69, 96, 0.6), 0 0 20px rgba(233, 69, 96, 0.4);
+            transform: scale(1.1);
+            animation: selectedPulse 0.8s ease-in-out infinite;
+        }
+
+        .piece.dragging {
+            z-index: 1000;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 30px rgba(233, 69, 96, 0.3);
+            transform: scale(1.12);
+            transition: none;
         }
 
         .piece.moving {
-            transition: left 0.2s ease, top 0.2s ease;
-            z-index: 200;
+            transition: left 0.12s ease-out, top 0.12s ease-out, transform 0.15s ease-out, box-shadow 0.15s ease-out;
         }
 
-        .piece.cao-cao {
-            background: linear-gradient(135deg, #DC143C 0%, #8B0000 50%, #660000 100%);
-            border: 3px solid #FFD700;
-            box-shadow: 
-                0 6px 20px rgba(220, 20, 60, 0.6),
-                inset 0 2px 0 rgba(255, 255, 255, 0.3),
-                inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-            font-size: 32px;
-            color: #FFD700;
+        .piece.hint {
+            animation: hintPulse 1s ease-in-out infinite;
+            box-shadow: 0 0 20px #26de81, 0 0 40px #26de81;
         }
 
-        .piece.cao-cao::after {
-            content: '曹';
+        @keyframes selectedPulse {
+            0%, 100% {
+                box-shadow: 0 12px 35px rgba(233, 69, 96, 0.6), 0 0 20px rgba(233, 69, 96, 0.4);
+            }
+            50% {
+                box-shadow: 0 15px 45px rgba(233, 69, 96, 0.8), 0 0 30px rgba(233, 69, 96, 0.5);
+            }
+        }
+
+        @keyframes hintPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px #26de81, 0 0 40px #26de81;
+            }
+            50% {
+                box-shadow: 0 0 30px #26de81, 0 0 60px #26de81;
+            }
+        }
+
+        .piece.caocao {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            border: 4px solid #feca57;
             font-size: 48px;
-            font-weight: bold;
-            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+            flex-direction: column;
         }
 
-        .piece.guan-yu {
-            background: linear-gradient(135deg, #228B22 0%, #006400 50%, #004d00 100%);
-            border: 2px solid #90EE90;
-            box-shadow: 
-                0 4px 15px rgba(34, 139, 34, 0.5),
-                inset 0 2px 0 rgba(255, 255, 255, 0.2);
-            font-size: 20px;
-            color: #90EE90;
+        .piece.caocao::before {
+            content: '👑';
+            font-size: 32px;
+            margin-bottom: 5px;
         }
 
-        .piece.guan-yu::after {
-            content: '关羽';
+        .piece.guanyu {
+            width: 140px;
+            height: 70px;
+            background: linear-gradient(135deg, #26de81 0%, #20bf6b 100%);
+            border: 3px solid #7bed9f;
             font-size: 24px;
         }
 
+        .piece.guanyu::before {
+            content: '⚔️';
+            font-size: 20px;
+            margin-right: 5px;
+        }
+
         .piece.general {
-            background: linear-gradient(135deg, #4169E1 0%, #0000CD 50%, #00008B 100%);
-            border: 2px solid #87CEEB;
-            box-shadow: 
-                0 4px 15px rgba(65, 105, 225, 0.5),
-                inset 0 2px 0 rgba(255, 255, 255, 0.2);
-            font-size: 16px;
-            color: #87CEEB;
+            width: 70px;
+            height: 140px;
+            background: linear-gradient(135deg, #45aaf2 0%, #2d98da 100%);
+            border: 3px solid #70a1ff;
+            font-size: 22px;
+            flex-direction: column;
+        }
+
+        .piece.general::before {
+            content: '🗡️';
+            font-size: 24px;
+            margin-bottom: 5px;
         }
 
         .piece.soldier {
-            background: linear-gradient(135deg, #8B4513 0%, #654321 50%, #3d2817 100%);
-            border: 2px solid #D2691E;
-            box-shadow: 
-                0 3px 10px rgba(139, 69, 19, 0.5),
-                inset 0 2px 0 rgba(255, 255, 255, 0.15);
-            font-size: 14px;
-            color: #DEB887;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffa502 0%, #ff7f50 100%);
+            border: 3px solid #ffbe76;
+            font-size: 20px;
+            flex-direction: column;
         }
 
-        .piece-name {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            line-height: 1.2;
+        .piece.soldier::before {
+            content: '🛡️';
+            font-size: 18px;
+            margin-bottom: 2px;
         }
 
         .controls {
             display: flex;
-            justify-content: center;
             gap: 15px;
             margin-top: 20px;
         }
@@ -252,134 +241,40 @@
             border: none;
             border-radius: 25px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            transition: all 0.2s;
         }
 
         .btn-primary {
-            background: linear-gradient(180deg, #D4AF37 0%, #B8860B 100%);
-            color: #1a0a00;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-        }
-
-        .btn-primary:hover {
-            background: linear-gradient(180deg, #FFD700 0%, #DAA520 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(180deg, #e94560 0%, #c23a51 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
         }
 
         .btn-secondary {
-            background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
-            color: #FFD700;
-            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
+            background: linear-gradient(180deg, #535c68 0%, #353b48 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
 
-        .btn-secondary:hover {
-            background: linear-gradient(180deg, #A0522D 0%, #8B4513 100%);
-            transform: translateY(-2px);
+        .btn-ad {
+            background: linear-gradient(180deg, #ffa502 0%, #ff7f50 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 165, 2, 0.4);
         }
 
-        .level-select {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
+        .btn-hint {
+            background: linear-gradient(180deg, #26de81 0%, #20bf6b 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(38, 222, 129, 0.4);
         }
 
-        .level-select.show {
-            display: flex;
+        .btn:active {
+            transform: scale(0.95);
         }
 
-        .level-panel {
-            background: linear-gradient(180deg, #3d2409 0%, #2a1a06 100%);
-            border-radius: 20px;
-            padding: 30px;
-            max-width: 450px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            border: 3px solid #8B4513;
-            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
-        }
-
-        .level-panel h2 {
-            text-align: center;
-            color: #FFD700;
-            font-size: 28px;
-            margin-bottom: 25px;
-            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
-        }
-
-        .level-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-        }
-
-        .level-btn {
-            aspect-ratio: 1;
-            background: linear-gradient(180deg, #5a3a1a 0%, #3d2817 100%);
-            border: 2px solid #8B4513;
-            border-radius: 10px;
-            color: #FFD700;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .level-btn:hover {
-            background: linear-gradient(180deg, #8B4513 0%, #5a3a1a 100%);
-            transform: scale(1.1);
-        }
-
-        .level-btn.completed {
-            background: linear-gradient(180deg, #228B22 0%, #006400 100%);
-            border-color: #90EE90;
-        }
-
-        .level-btn.locked {
-            background: linear-gradient(180deg, #333 0%, #222 100%);
-            border-color: #555;
-            color: #666;
+        .btn:disabled {
+            opacity: 0.5;
             cursor: not-allowed;
-        }
-
-        .level-btn.locked:hover {
-            transform: none;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(180deg, #DC143C 0%, #8B0000 100%);
-            border: 2px solid #FF6B6B;
-            border-radius: 50%;
-            color: #FFF;
-            font-size: 24px;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-
-        .close-btn:hover {
-            transform: scale(1.1);
-            background: linear-gradient(180deg, #FF6B6B 0%, #DC143C 100%);
         }
 
         .win-modal {
@@ -392,764 +287,988 @@
             display: none;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
+            z-index: 2000;
         }
 
         .win-modal.show {
             display: flex;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
         }
 
         .win-content {
-            background: linear-gradient(180deg, #3d2409 0%, #2a1a06 100%);
-            border-radius: 20px;
+            background: linear-gradient(180deg, #53354a 0%, #3d2645 100%);
             padding: 40px;
+            border-radius: 20px;
+            border: 3px solid #e94560;
             text-align: center;
-            border: 3px solid #FFD700;
-            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
-            animation: scaleIn 0.5s ease;
+            animation: popIn 0.3s ease;
         }
 
-        @keyframes scaleIn {
-            from { transform: scale(0.5); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        .level-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
         }
 
-        .win-content h2 {
-            color: #FFD700;
+        .level-modal.show {
+            display: flex;
+        }
+
+        .level-content {
+            background: linear-gradient(180deg, #53354a 0%, #3d2645 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid #e94560;
+            max-width: 500px;
+            width: 100%;
+            animation: popIn 0.3s ease;
+        }
+
+        .level-title {
+            font-size: 28px;
+            color: #e94560;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .level-btn {
+            aspect-ratio: 1;
+            background: linear-gradient(180deg, #535c68 0%, #353b48 100%);
+            border: 2px solid #e94560;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .level-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(180deg, #e94560 0%, #c23a51 100%);
+        }
+
+        .level-btn.current {
+            background: linear-gradient(180deg, #e94560 0%, #c23a51 100%);
+            border-color: #feca57;
+        }
+
+        .level-btn .level-name {
+            font-size: 10px;
+            margin-top: 3px;
+            opacity: 0.8;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 100%;
+            text-align: center;
+        }
+
+        .level-close {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(180deg, #535c68 0%, #353b48 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .win-title {
             font-size: 36px;
-            margin-bottom: 20px;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
-        }
-
-        .win-content p {
-            color: #FFF;
-            font-size: 20px;
-            margin-bottom: 30px;
-        }
-
-        .stars {
-            font-size: 40px;
+            color: #e94560;
             margin-bottom: 20px;
         }
 
-        .star {
-            color: #FFD700;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
-            animation: starPop 0.5s ease backwards;
+        .win-stats {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 25px;
         }
 
-        .star:nth-child(1) { animation-delay: 0.2s; }
-        .star:nth-child(2) { animation-delay: 0.4s; }
-        .star:nth-child(3) { animation-delay: 0.6s; }
-
-        @keyframes starPop {
-            from { transform: scale(0) rotate(-180deg); opacity: 0; }
-            to { transform: scale(1) rotate(0); opacity: 1; }
+        .win-stat {
+            color: white;
         }
 
-        .hint {
-            text-align: center;
-            color: #B8860B;
+        .win-stat-value {
+            font-size: 32px;
+            color: #feca57;
+            font-weight: bold;
+        }
+
+        .win-stat-label {
             font-size: 14px;
-            margin-top: 15px;
-        }
-
-        @media (max-width: 500px) {
-            .title {
-                font-size: 32px;
-                letter-spacing: 4px;
-            }
-
-            .board {
-                width: 240px;
-                height: 300px;
-            }
-
-            .piece.cao-cao::after {
-                font-size: 36px;
-            }
-
-            .piece.guan-yu::after {
-                font-size: 18px;
-            }
-
-            .level-info {
-                gap: 15px;
-            }
-
-            .info-item {
-                padding: 6px 15px;
-            }
-
-            .info-item span {
-                font-size: 14px;
-            }
+            color: #888;
         }
     </style>
 </head>
 <body>
-    <div class="game-container">
-        <div class="header">
-            <h1 class="title">三国华容道</h1>
-            <div class="level-info">
-                <div class="info-item">
-                    <span>关卡:</span>
-                    <span class="value" id="currentLevel">1</span>
-                </div>
-                <div class="info-item">
-                    <span>步数:</span>
-                    <span class="value" id="moveCount">0</span>
-                </div>
-            </div>
+    <div class="game-title">三国华容道</div>
+    
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-label">步数</div>
+            <div class="stat-value" id="moveCount">0</div>
         </div>
-
-        <div class="board-wrapper">
-            <div class="board-decoration top-left"></div>
-            <div class="board-decoration top-right"></div>
-            <div class="board-decoration bottom-left"></div>
-            <div class="board-decoration bottom-right"></div>
-            
-            <div class="board" id="board">
-                <div class="exit-zone"></div>
-                <div class="exit-arrow">▼</div>
-            </div>
+        <div class="stat" id="remainingStepsStat">
+            <div class="stat-label">剩余步数</div>
+            <div class="stat-value" id="remainingSteps">0</div>
         </div>
-
-        <div class="controls">
-            <button class="btn btn-secondary" id="levelSelectBtn">选关</button>
-            <button class="btn btn-primary" id="resetBtn">重置</button>
+        <div class="stat">
+            <div class="stat-label">时间</div>
+            <div class="stat-value" id="timer">00:00</div>
         </div>
-
-        <p class="hint">将曹操移至底部出口即可过关</p>
     </div>
 
-    <div class="level-select" id="levelSelect">
-        <div class="level-panel">
-            <h2>选择关卡</h2>
-            <div class="level-grid" id="levelGrid"></div>
+    <div class="board-container">
+        <div class="board" id="board">
+            <div class="exit-area"></div>
         </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-secondary" id="undoBtn">撤销</button>
+        <button class="btn btn-hint" id="hintBtn">提示</button>
+        <button class="btn btn-primary" id="resetBtn">重新开始</button>
+        <button class="btn btn-secondary" id="levelBtn">选关</button>
+    </div>
+    
+    <div class="controls">
+        <button class="btn btn-ad" id="watchAdBtn">看广告 +2步</button>
+        <button class="btn btn-ad" id="watchAdExtraBtn">看广告 +5步</button>
     </div>
 
     <div class="win-modal" id="winModal">
         <div class="win-content">
-            <h2>恭喜过关!</h2>
-            <div class="stars">
-                <span class="star">★</span>
-                <span class="star">★</span>
-                <span class="star">★</span>
+            <div class="win-title">🎉 恭喜通关!</div>
+            <div class="win-stats">
+                <div class="win-stat">
+                    <div class="win-stat-value" id="winMoves">0</div>
+                    <div class="win-stat-label">步数</div>
+                </div>
+                <div class="win-stat">
+                    <div class="win-stat-value" id="winTime">00:00</div>
+                    <div class="win-stat-label">时间</div>
+                </div>
             </div>
-            <p>用了 <span id="finalMoves">0</span> 步</p>
-            <button class="btn btn-primary" id="nextLevelBtn">下一关</button>
+            <button class="btn btn-primary" id="nextBtn">下一关</button>
+        </div>
+    </div>
+
+    <div class="level-modal" id="levelModal">
+        <div class="level-content">
+            <div class="level-title">选择关卡</div>
+            <div class="level-grid" id="levelGrid"></div>
+            <button class="level-close" id="levelCloseBtn">关闭</button>
         </div>
     </div>
 
     <script>
-        const CELL_WIDTH = 70;
-        const CELL_HEIGHT = 70;
-        const BOARD_COLS = 4;
-        const BOARD_ROWS = 5;
-        const GAP = 0;
-
-        const PIECE_TYPES = {
-            CAO_CAO: { width: 2, height: 2, class: 'cao-cao', name: '' },
-            GUAN_YU: { width: 2, height: 1, class: 'guan-yu', name: '' },
-            GENERAL_V: { width: 1, height: 2, class: 'general', name: '' },
-            SOLDIER: { width: 1, height: 1, class: 'soldier', name: '' }
-        };
-
-        const GENERAL_NAMES = ['张飞', '赵云', '马超', '黄忠', '魏延', '姜维', '庞德', '张辽', '徐晃', '许褚'];
-        const SOLDIER_NAMES = ['兵', '卒', '兵', '卒', '兵', '卒', '兵', '卒'];
-
         const LEVELS = [
             {
                 name: '横刀立马',
+                minSteps: 81,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 2 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 1, y: 2 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 1, y: 3, name: '卒' },
+                    { type: 'soldier', x: 2, y: 3, name: '甲' },
+                    { type: 'soldier', x: 3, y: 4, name: '乙' }
                 ]
             },
             {
                 name: '指挥若定',
+                minSteps: 70,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 2 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 0 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 1, y: 2 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'soldier', x: 0, y: 2, name: '兵' },
+                    { type: 'soldier', x: 3, y: 2, name: '卒' },
+                    { type: 'soldier', x: 0, y: 3, name: '甲' },
+                    { type: 'soldier', x: 3, y: 3, name: '乙' },
+                    { type: 'soldier', x: 1, y: 3, name: '兵' },
+                    { type: 'soldier', x: 2, y: 3, name: '卒' }
                 ]
             },
             {
                 name: '将拥曹营',
+                minSteps: 72,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 0, y: 4 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 2 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 1, y: 2 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'soldier', x: 3, y: 2, name: '兵' },
+                    { type: 'soldier', x: 0, y: 4, name: '卒' },
+                    { type: 'soldier', x: 1, y: 3, name: '甲' },
+                    { type: 'soldier', x: 2, y: 3, name: '乙' },
+                    { type: 'soldier', x: 3, y: 3, name: '兵' }
                 ]
             },
             {
                 name: '齐头并进',
+                minSteps: 60,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 2 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 3, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 3, name: 2 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 3 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 4 },
-                    { type: 'SOLDIER', x: 3, y: 3, name: 5 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 0, y: 4 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 2, y: 4, name: '兵' },
+                    { type: 'soldier', x: 3, y: 4, name: '卒' },
+                    { type: 'soldier', x: 1, y: 2, name: '甲' },
+                    { type: 'soldier', x: 2, y: 2, name: '乙' }
                 ]
             },
             {
                 name: '兵分三路',
+                minSteps: 100,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 2 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 0, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 3, y: 2, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 3, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 4 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 5 }
+                    { type: 'caocao', x: 0, y: 0 },
+                    { type: 'guanyu', x: 1, y: 2 },
+                    { type: 'general', x: 2, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 2, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 0, y: 2, name: '兵' },
+                    { type: 'soldier', x: 0, y: 3, name: '卒' },
+                    { type: 'soldier', x: 1, y: 3, name: '甲' },
+                    { type: 'soldier', x: 0, y: 4, name: '乙' }
                 ]
             },
             {
                 name: '屯兵东路',
+                minSteps: 85,
                 pieces: [
-                    { type: 'CAO_CAO', x: 0, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 2 },
-                    { type: 'GENERAL_V', x: 2, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 2, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 2, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 0, y: 0 },
+                    { type: 'guanyu', x: 0, y: 2 },
+                    { type: 'general', x: 2, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'soldier', x: 2, y: 2, name: '兵' },
+                    { type: 'soldier', x: 3, y: 2, name: '卒' },
+                    { type: 'soldier', x: 2, y: 3, name: '甲' },
+                    { type: 'soldier', x: 3, y: 3, name: '乙' },
+                    { type: 'soldier', x: 2, y: 4, name: '兵' },
+                    { type: 'soldier', x: 3, y: 4, name: '卒' }
                 ]
             },
             {
                 name: '左右布兵',
+                minSteps: 78,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 2 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 0, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 3, y: 2, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 3, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 4 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 5 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 1, y: 2 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'soldier', x: 0, y: 2, name: '兵' },
+                    { type: 'soldier', x: 0, y: 3, name: '卒' },
+                    { type: 'soldier', x: 3, y: 2, name: '甲' },
+                    { type: 'soldier', x: 3, y: 3, name: '乙' },
+                    { type: 'soldier', x: 1, y: 3, name: '兵' },
+                    { type: 'soldier', x: 2, y: 3, name: '卒' }
                 ]
             },
             {
                 name: '前挡后阻',
+                minSteps: 88,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 2 },
-                    { type: 'GUAN_YU', x: 1, y: 0 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 4, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 4, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 0, y: 2 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 2, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 1, y: 2, name: '卒' },
+                    { type: 'soldier', x: 1, y: 3, name: '甲' },
+                    { type: 'soldier', x: 2, y: 4, name: '乙' }
                 ]
             },
             {
-                name: '兵挡将阻',
+                name: '兵临城下',
+                minSteps: 65,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 0, y: 4 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 2, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 1, y: 3 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 1, y: 2, name: '兵' },
+                    { type: 'soldier', x: 2, y: 2, name: '卒' },
+                    { type: 'soldier', x: 0, y: 4, name: '甲' },
+                    { type: 'soldier', x: 3, y: 4, name: '乙' }
                 ]
             },
             {
                 name: '层层设防',
+                minSteps: 95,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 0, y: 2 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 2, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 3, name: 0 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 1, y: 4, name: 3 }
+                    { type: 'caocao', x: 0, y: 0 },
+                    { type: 'guanyu', x: 0, y: 2 },
+                    { type: 'general', x: 2, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 2, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 1, y: 2, name: '卒' },
+                    { type: 'soldier', x: 1, y: 3, name: '甲' },
+                    { type: 'soldier', x: 1, y: 4, name: '乙' }
                 ]
             },
             {
                 name: '水泄不通',
+                minSteps: 75,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 4 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 2 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 0, y: 4 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 2, y: 4, name: '兵' },
+                    { type: 'soldier', x: 3, y: 4, name: '卒' },
+                    { type: 'soldier', x: 1, y: 2, name: '甲' },
+                    { type: 'soldier', x: 2, y: 2, name: '乙' }
                 ]
             },
             {
-                name: '峰回路转',
+                name: '四路进兵',
+                minSteps: 68,
                 pieces: [
-                    { type: 'CAO_CAO', x: 0, y: 0 },
-                    { type: 'GUAN_YU', x: 0, y: 2 },
-                    { type: 'GENERAL_V', x: 2, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 2, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 3, name: 0 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 1, y: 4, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 1, y: 2 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'soldier', x: 0, y: 2, name: '兵' },
+                    { type: 'soldier', x: 0, y: 3, name: '卒' },
+                    { type: 'soldier', x: 3, y: 2, name: '甲' },
+                    { type: 'soldier', x: 3, y: 3, name: '乙' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 3, y: 4, name: '卒' }
                 ]
             },
             {
                 name: '插翅难飞',
+                minSteps: 82,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 2 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 3, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 3, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 3, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 2 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 3 }
+                    { type: 'caocao', x: 0, y: 0 },
+                    { type: 'guanyu', x: 2, y: 0 },
+                    { type: 'general', x: 0, y: 2, name: '张' },
+                    { type: 'general', x: 1, y: 2, name: '赵' },
+                    { type: 'general', x: 2, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 1, y: 4, name: '卒' },
+                    { type: 'soldier', x: 2, y: 4, name: '甲' },
+                    { type: 'soldier', x: 3, y: 4, name: '乙' }
                 ]
             },
             {
-                name: '守口如瓶',
+                name: '重重包围',
+                minSteps: 90,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 0, y: 4 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 1, y: 1 },
+                    { type: 'guanyu', x: 1, y: 0 },
+                    { type: 'general', x: 0, y: 1, name: '张' },
+                    { type: 'general', x: 3, y: 1, name: '赵' },
+                    { type: 'general', x: 0, y: 3, name: '马' },
+                    { type: 'general', x: 3, y: 3, name: '黄' },
+                    { type: 'soldier', x: 1, y: 3, name: '兵' },
+                    { type: 'soldier', x: 2, y: 3, name: '卒' },
+                    { type: 'soldier', x: 1, y: 4, name: '甲' },
+                    { type: 'soldier', x: 2, y: 4, name: '乙' }
                 ]
             },
             {
-                name: '四面楚歌',
+                name: '瓮中之鳖',
+                minSteps: 77,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 2 },
-                    { type: 'GUAN_YU', x: 1, y: 0 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 0 },
-                    { type: 'SOLDIER', x: 1, y: 4, name: 1 },
-                    { type: 'SOLDIER', x: 2, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 1, y: 1 },
+                    { type: 'guanyu', x: 1, y: 3 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 1, y: 0, name: '兵' },
+                    { type: 'soldier', x: 2, y: 0, name: '卒' },
+                    { type: 'soldier', x: 0, y: 4, name: '甲' },
+                    { type: 'soldier', x: 3, y: 4, name: '乙' }
                 ]
             },
             {
-                name: '瓮中捉鳖',
+                name: '守株待兔',
+                minSteps: 70,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 1 },
-                    { type: 'GUAN_YU', x: 1, y: 0 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 3, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 3 }
+                    { type: 'caocao', x: 0, y: 0 },
+                    { type: 'guanyu', x: 2, y: 0 },
+                    { type: 'general', x: 0, y: 2, name: '张' },
+                    { type: 'general', x: 1, y: 2, name: '赵' },
+                    { type: 'soldier', x: 2, y: 2, name: '兵' },
+                    { type: 'soldier', x: 3, y: 2, name: '卒' },
+                    { type: 'soldier', x: 2, y: 3, name: '甲' },
+                    { type: 'soldier', x: 3, y: 3, name: '乙' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 1, y: 4, name: '卒' }
                 ]
             },
             {
-                name: '近在咫尺',
+                name: '调兵遣将',
+                minSteps: 85,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 2 },
-                    { type: 'GUAN_YU', x: 1, y: 4 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 0, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 0, name: 1 },
-                    { type: 'SOLDIER', x: 1, y: 1, name: 2 },
-                    { type: 'SOLDIER', x: 2, y: 1, name: 3 }
+                    { type: 'caocao', x: 1, y: 0 },
+                    { type: 'guanyu', x: 0, y: 3 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 2, y: 3, name: '兵' },
+                    { type: 'soldier', x: 3, y: 3, name: '卒' },
+                    { type: 'soldier', x: 1, y: 2, name: '甲' },
+                    { type: 'soldier', x: 2, y: 2, name: '乙' }
                 ]
             },
             {
                 name: '围魏救赵',
+                minSteps: 92,
                 pieces: [
-                    { type: 'CAO_CAO', x: 0, y: 0 },
-                    { type: 'GUAN_YU', x: 2, y: 4 },
-                    { type: 'GENERAL_V', x: 2, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 2, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 1, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 3, name: 2 },
-                    { type: 'SOLDIER', x: 1, y: 3, name: 3 }
+                    { type: 'caocao', x: 1, y: 2 },
+                    { type: 'guanyu', x: 1, y: 0 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 1, y: 4, name: '卒' },
+                    { type: 'soldier', x: 2, y: 4, name: '甲' },
+                    { type: 'soldier', x: 3, y: 4, name: '乙' }
                 ]
             },
             {
-                name: '调虎离山',
+                name: '声东击西',
+                minSteps: 80,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 2, y: 4 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 1, y: 2, name: 0 },
-                    { type: 'SOLDIER', x: 2, y: 2, name: 1 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 2 },
-                    { type: 'SOLDIER', x: 1, y: 4, name: 3 }
+                    { type: 'caocao', x: 0, y: 0 },
+                    { type: 'guanyu', x: 2, y: 2 },
+                    { type: 'general', x: 2, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 1, y: 2, name: '黄' },
+                    { type: 'soldier', x: 0, y: 4, name: '兵' },
+                    { type: 'soldier', x: 1, y: 4, name: '卒' },
+                    { type: 'soldier', x: 2, y: 3, name: '甲' },
+                    { type: 'soldier', x: 3, y: 3, name: '乙' }
                 ]
             },
             {
-                name: '步步为营',
+                name: '走为上计',
+                minSteps: 100,
                 pieces: [
-                    { type: 'CAO_CAO', x: 1, y: 0 },
-                    { type: 'GUAN_YU', x: 1, y: 4 },
-                    { type: 'GENERAL_V', x: 0, y: 0, name: 0 },
-                    { type: 'GENERAL_V', x: 3, y: 0, name: 1 },
-                    { type: 'GENERAL_V', x: 0, y: 2, name: 2 },
-                    { type: 'GENERAL_V', x: 3, y: 2, name: 3 },
-                    { type: 'SOLDIER', x: 0, y: 4, name: 0 },
-                    { type: 'SOLDIER', x: 3, y: 4, name: 1 },
-                    { type: 'SOLDIER', x: 1, y: 2, name: 2 },
-                    { type: 'SOLDIER', x: 2, y: 2, name: 3 }
+                    { type: 'caocao', x: 1, y: 3 },
+                    { type: 'guanyu', x: 1, y: 0 },
+                    { type: 'general', x: 0, y: 0, name: '张' },
+                    { type: 'general', x: 3, y: 0, name: '赵' },
+                    { type: 'general', x: 0, y: 2, name: '马' },
+                    { type: 'general', x: 3, y: 2, name: '黄' },
+                    { type: 'soldier', x: 1, y: 2, name: '兵' },
+                    { type: 'soldier', x: 2, y: 2, name: '卒' },
+                    { type: 'soldier', x: 0, y: 4, name: '甲' },
+                    { type: 'soldier', x: 3, y: 4, name: '乙' }
                 ]
             }
         ];
 
-        let currentLevel = 1;
-        let moveCount = 0;
-        let pieces = [];
-        let selectedPiece = null;
-        let completedLevels = new Set();
-        let boardElement;
-        let isDragging = false;
-        let dragStartX, dragStartY;
-        let pieceStartX, pieceStartY;
+        const PIECE_SIZES = {
+            caocao: { width: 2, height: 2 },
+            guanyu: { width: 2, height: 1 },
+            general: { width: 1, height: 2 },
+            soldier: { width: 1, height: 1 }
+        };
+
+        const CELL_SIZE = 70;
+
+        let gameState = {
+            currentLevel: 0,
+            moveCount: 0,
+            maxSteps: 0,
+            remainingSteps: 0,
+            startTime: null,
+            pieces: [],
+            history: [],
+            isPlaying: true,
+            draggingPiece: null,
+            dragOffsetX: 0,
+            dragOffsetY: 0,
+            originalX: 0,
+            originalY: 0,
+            hintPiece: null,
+            solution: [],
+            selectedPiece: null,
+            isDragging: false,
+            startX: 0,
+            startY: 0,
+            currentX: 0,
+            currentY: 0
+        };
+
+        const board = document.getElementById('board');
+        const moveCountEl = document.getElementById('moveCount');
+        const remainingStepsEl = document.getElementById('remainingSteps');
+        const remainingStepsStat = document.getElementById('remainingStepsStat');
+        const timerEl = document.getElementById('timer');
+        const winModal = document.getElementById('winModal');
 
         function init() {
-            boardElement = document.getElementById('board');
+            loadLevel(0);
+            setupEvents();
+            startTimer();
+        }
+
+        function loadLevel(levelIndex) {
+            gameState.currentLevel = levelIndex;
+            gameState.moveCount = 0;
+            gameState.startTime = Date.now();
+            gameState.history = [];
+            gameState.isPlaying = true;
+            gameState.solution = [];
+            gameState.selectedPiece = null;
+            clearHint();
             
-            loadProgress();
-            createLevelButtons();
-            loadLevel(currentLevel);
+            // 清除所有棋子
+            board.querySelectorAll('.piece').forEach(p => p.remove());
+
+            const level = LEVELS[levelIndex];
+            gameState.maxSteps = level.minSteps * 2;
+            gameState.remainingSteps = gameState.maxSteps;
             
-            document.getElementById('resetBtn').addEventListener('click', resetLevel);
-            document.getElementById('levelSelectBtn').addEventListener('click', showLevelSelect);
-            document.getElementById('nextLevelBtn').addEventListener('click', nextLevel);
-            
-            document.getElementById('levelSelect').addEventListener('click', function(e) {
-                if (e.target === this) {
-                    hideLevelSelect();
+            gameState.pieces = level.pieces.map((p, i) => ({
+                ...p,
+                id: i
+            }));
+
+            renderPieces();
+            updateUI();
+        }
+
+        function renderPieces(animate = false) {
+            gameState.pieces.forEach(piece => {
+                let el = board.querySelector(`[data-id="${piece.id}"]`);
+                
+                if (!el) {
+                    el = document.createElement('div');
+                    el.className = `piece ${piece.type}`;
+                    el.dataset.id = piece.id;
+                    el.textContent = piece.name || (piece.type === 'caocao' ? '曹操' : '曹');
+                    board.appendChild(el);
                 }
+                
+                // 添加移动动画类
+                if (animate) {
+                    el.classList.add('moving');
+                    setTimeout(() => el.classList.remove('moving'), 150);
+                }
+                
+                el.style.left = piece.x * CELL_SIZE + 'px';
+                el.style.top = piece.y * CELL_SIZE + 'px';
             });
         }
 
-        function loadProgress() {
-            const saved = localStorage.getItem('huarongdao_progress');
-            if (saved) {
-                completedLevels = new Set(JSON.parse(saved));
-            }
-        }
+        function setupEvents() {
+            board.addEventListener('mousedown', handleStart);
+            board.addEventListener('touchstart', handleStart, { passive: false });
+            document.addEventListener('mousemove', handleMove);
+            document.addEventListener('touchmove', handleMove, { passive: false });
+            document.addEventListener('mouseup', handleEnd);
+            document.addEventListener('touchend', handleEnd);
 
-        function saveProgress() {
-            localStorage.setItem('huarongdao_progress', JSON.stringify([...completedLevels]));
-        }
-
-        function createLevelButtons() {
-            const grid = document.getElementById('levelGrid');
-            grid.innerHTML = '';
-            
-            for (let i = 1; i <= 20; i++) {
-                const btn = document.createElement('button');
-                btn.className = 'level-btn';
-                btn.textContent = i;
-                
-                if (completedLevels.has(i)) {
-                    btn.classList.add('completed');
-                }
-                
-                btn.addEventListener('click', () => {
-                    hideLevelSelect();
-                    loadLevel(i);
-                });
-                
-                grid.appendChild(btn);
-            }
-        }
-
-        function showLevelSelect() {
-            createLevelButtons();
-            document.getElementById('levelSelect').classList.add('show');
-        }
-
-        function hideLevelSelect() {
-            document.getElementById('levelSelect').classList.remove('show');
-        }
-
-        function loadLevel(level) {
-            currentLevel = level;
-            moveCount = 0;
-            pieces = [];
-            
-            document.getElementById('currentLevel').textContent = level;
-            document.getElementById('moveCount').textContent = moveCount;
-            
-            const levelData = LEVELS[level - 1];
-            
-            const existingPieces = boardElement.querySelectorAll('.piece');
-            existingPieces.forEach(p => p.remove());
-            
-            levelData.pieces.forEach((pieceData, index) => {
-                const type = PIECE_TYPES[pieceData.type];
-                const piece = {
-                    id: index,
-                    type: pieceData.type,
-                    x: pieceData.x,
-                    y: pieceData.y,
-                    width: type.width,
-                    height: type.height,
-                    name: pieceData.name !== undefined ? 
-                        (pieceData.type === 'GENERAL_V' ? GENERAL_NAMES[pieceData.name] : SOLDIER_NAMES[pieceData.name]) : ''
-                };
-                
-                pieces.push(piece);
-                createPieceElement(piece);
+            document.getElementById('undoBtn').addEventListener('click', undo);
+            document.getElementById('hintBtn').addEventListener('click', showHint);
+            document.getElementById('resetBtn').addEventListener('click', () => loadLevel(gameState.currentLevel));
+            document.getElementById('levelBtn').addEventListener('click', showLevelModal);
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                winModal.classList.remove('show');
+                const nextLevel = (gameState.currentLevel + 1) % LEVELS.length;
+                loadLevel(nextLevel);
             });
+            
+            // 广告按钮事件
+            document.getElementById('watchAdBtn').addEventListener('click', () => watchAd(2));
+            document.getElementById('watchAdExtraBtn').addEventListener('click', () => watchAd(5));
+            
+            // 选关界面事件
+            document.getElementById('levelCloseBtn').addEventListener('click', hideLevelModal);
         }
 
-        function createPieceElement(piece) {
-            const el = document.createElement('div');
-            el.className = `piece ${PIECE_TYPES[piece.type].class}`;
-            el.dataset.id = piece.id;
-            
-            const type = PIECE_TYPES[piece.type];
-            el.style.width = (type.width * CELL_WIDTH - GAP) + 'px';
-            el.style.height = (type.height * CELL_HEIGHT - GAP) + 'px';
-            el.style.left = (piece.x * CELL_WIDTH + GAP) + 'px';
-            el.style.top = (piece.y * CELL_HEIGHT + GAP) + 'px';
-            
-            if (piece.name) {
-                const nameEl = document.createElement('div');
-                nameEl.className = 'piece-name';
-                nameEl.textContent = piece.name;
-                el.appendChild(nameEl);
-            }
-            
-            el.addEventListener('mousedown', (e) => startDrag(e, piece));
-            el.addEventListener('touchstart', (e) => startDrag(e, piece), { passive: false });
-            
-            boardElement.appendChild(el);
-            piece.element = el;
-        }
-
-        function startDrag(e, piece) {
+        function handleStart(e) {
             e.preventDefault();
+            const target = e.target;
+            if (!target.classList.contains('piece')) return;
+
+            const id = parseInt(target.dataset.id);
+            const piece = gameState.pieces.find(p => p.id === id);
+            if (!piece) return;
+
+            // 清除之前选中的棋子
+            clearSelection();
             
-            if (piece.type === 'CAO_CAO' && checkWin()) {
+            // 设置选中状态
+            gameState.selectedPiece = piece;
+            gameState.draggingPiece = piece;
+            gameState.originalX = piece.x;
+            gameState.originalY = piece.y;
+            gameState.isDragging = false;
+
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            gameState.startX = clientX;
+            gameState.startY = clientY;
+            gameState.currentX = clientX;
+            gameState.currentY = clientY;
+
+            const rect = target.getBoundingClientRect();
+            gameState.dragOffsetX = clientX - rect.left;
+            gameState.dragOffsetY = clientY - rect.top;
+
+            // 添加选中效果
+            target.classList.add('selected');
+        }
+
+        function handleMove(e) {
+            if (!gameState.draggingPiece) return;
+            e.preventDefault();
+
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            const deltaX = clientX - gameState.startX;
+            const deltaY = clientY - gameState.startY;
+            
+            // 判断是否开始拖动（移动超过10px）
+            if (!gameState.isDragging && (Math.abs(deltaX) > 10 || Math.abs(deltaY) > 10)) {
+                gameState.isDragging = true;
+                const el = board.querySelector(`[data-id="${gameState.draggingPiece.id}"]`);
+                if (el) {
+                    el.classList.remove('selected');
+                    el.classList.add('dragging');
+                }
+            }
+            
+            gameState.currentX = clientX;
+            gameState.currentY = clientY;
+        }
+
+function handleEnd(e) {
+              if (!gameState.draggingPiece) return;
+
+              const piece = gameState.draggingPiece;
+              const el = board.querySelector(`[data-id="${piece.id}"]`);
+              
+              if (el) {
+                  el.classList.remove('dragging', 'selected');
+              }
+
+              // 如果是拖动操作
+              if (gameState.isDragging) {
+                  const deltaX = gameState.currentX - gameState.startX;
+                  const deltaY = gameState.currentY - gameState.startY;
+                  
+                  // 计算移动方向
+                  let moveX = 0, moveY = 0;
+                  const threshold = CELL_SIZE / 2;
+                  
+                  if (Math.abs(deltaX) > Math.abs(deltaY)) {
+                      // 水平移动
+                      if (deltaX > threshold) moveX = 1;
+                      else if (deltaX < -threshold) moveX = -1;
+                  } else {
+                      // 垂直移动
+                      if (deltaY > threshold) moveY = 1;
+                      else if (deltaY < -threshold) moveY = -1;
+                  }
+                  
+                  if (moveX !== 0 || moveY !== 0) {
+                      const newX = piece.x + moveX;
+                      const newY = piece.y + moveY;
+                      tryMove(piece, newX, newY);
+                  }
+              } else {
+                  // 如果是点击操作，保持选中状态
+                  if (el && gameState.selectedPiece === piece) {
+                      el.classList.add('selected');
+                  }
+              }
+
+              gameState.draggingPiece = null;
+              gameState.isDragging = false;
+          }
+
+        function clearSelection() {
+            if (gameState.selectedPiece !== null) {
+                const el = board.querySelector(`[data-id="${gameState.selectedPiece.id}"]`);
+                if (el) el.classList.remove('selected');
+                gameState.selectedPiece = null;
+            }
+        }
+
+        function tryMove(piece, newX, newY) {
+            if (gameState.remainingSteps <= 0) {
+                alert('步数已用完！请观看广告获取更多步数。');
                 return;
             }
-            
-            selectedPiece = piece;
-            isDragging = true;
-            
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            
-            const rect = boardElement.getBoundingClientRect();
-            dragStartX = clientX - rect.left;
-            dragStartY = clientY - rect.top;
-            pieceStartX = piece.x;
-            pieceStartY = piece.y;
-            
-            piece.element.style.zIndex = '100';
-            
-            document.addEventListener('mousemove', drag);
-            document.addEventListener('mouseup', endDrag);
-            document.addEventListener('touchmove', drag, { passive: false });
-            document.addEventListener('touchend', endDrag);
-        }
 
-        function drag(e) {
-            if (!isDragging || !selectedPiece) return;
-            e.preventDefault();
-            
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            
-            const rect = boardElement.getBoundingClientRect();
-            const currentX = clientX - rect.left;
-            const currentY = clientY - rect.top;
-            
-            const deltaX = Math.round((currentX - dragStartX) / CELL_WIDTH);
-            const deltaY = Math.round((currentY - dragStartY) / CELL_HEIGHT);
-            
-            let newX = pieceStartX + deltaX;
-            let newY = pieceStartY + deltaY;
-            
-            newX = Math.max(0, Math.min(BOARD_COLS - selectedPiece.width, newX));
-            newY = Math.max(0, Math.min(BOARD_ROWS - selectedPiece.height, newY));
-            
-            if (canMove(selectedPiece, newX, newY)) {
-                selectedPiece.element.style.left = (newX * CELL_WIDTH + GAP) + 'px';
-                selectedPiece.element.style.top = (newY * CELL_HEIGHT + GAP) + 'px';
-            }
-        }
+            const size = PIECE_SIZES[piece.type];
 
-        function endDrag(e) {
-            if (!isDragging || !selectedPiece) return;
-            
-            const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
-            const clientY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
-            
-            const rect = boardElement.getBoundingClientRect();
-            const currentX = clientX - rect.left;
-            const currentY = clientY - rect.top;
-            
-            const deltaX = Math.round((currentX - dragStartX) / CELL_WIDTH);
-            const deltaY = Math.round((currentY - dragStartY) / CELL_HEIGHT);
-            
-            let newX = pieceStartX + deltaX;
-            let newY = pieceStartY + deltaY;
-            
-            newX = Math.max(0, Math.min(BOARD_COLS - selectedPiece.width, newX));
-            newY = Math.max(0, Math.min(BOARD_ROWS - selectedPiece.height, newY));
-            
-            if (canMove(selectedPiece, newX, newY)) {
-                if (newX !== pieceStartX || newY !== pieceStartY) {
-                    selectedPiece.x = newX;
-                    selectedPiece.y = newY;
-                    moveCount++;
-                    document.getElementById('moveCount').textContent = moveCount;
-                    
-                    selectedPiece.element.classList.add('moving');
-                    setTimeout(() => {
-                        selectedPiece.element.classList.remove('moving');
-                    }, 200);
-                    
-                    if (selectedPiece.type === 'CAO_CAO') {
-                        setTimeout(checkWin, 300);
-                    }
-                }
-            }
-            
-            selectedPiece.element.style.left = (selectedPiece.x * CELL_WIDTH + GAP) + 'px';
-            selectedPiece.element.style.top = (selectedPiece.y * CELL_HEIGHT + GAP) + 'px';
-            selectedPiece.element.style.zIndex = '';
-            
-            isDragging = false;
-            selectedPiece = null;
-            
-            document.removeEventListener('mousemove', drag);
-            document.removeEventListener('mouseup', endDrag);
-            document.removeEventListener('touchmove', drag);
-            document.removeEventListener('touchend', endDrag);
-        }
+            if (newX < 0 || newX + size.width > 4) return;
+            if (newY < 0 || newY + size.height > 5) return;
 
-        function canMove(piece, newX, newY) {
-            if (newX < 0 || newY < 0) return false;
-            if (newX + piece.width > BOARD_COLS) return false;
-            if (newY + piece.height > BOARD_ROWS) return false;
-            
-            for (let other of pieces) {
+            for (const other of gameState.pieces) {
                 if (other.id === piece.id) continue;
-                
-                if (newX < other.x + other.width &&
-                    newX + piece.width > other.x &&
-                    newY < other.y + other.height &&
-                    newY + piece.height > other.y) {
-                    return false;
+                const otherSize = PIECE_SIZES[other.type];
+
+                if (newX < other.x + otherSize.width &&
+                    newX + size.width > other.x &&
+                    newY < other.y + otherSize.height &&
+                    newY + size.height > other.y) {
+                    return;
                 }
             }
-            
-            return true;
+
+            if (piece.x !== newX || piece.y !== newY) {
+                gameState.history.push({
+                    pieceId: piece.id,
+                    fromX: piece.x,
+                    fromY: piece.y,
+                    toX: newX,
+                    toY: newY
+                });
+
+                piece.x = newX;
+                piece.y = newY;
+                gameState.moveCount++;
+                gameState.remainingSteps--;
+                clearHint();
+                clearSelection();
+                renderPieces(true);
+                updateUI();
+                checkWin();
+                checkGameOver();
+            }
+        }
+
+        function undo() {
+            if (gameState.history.length === 0) return;
+            const last = gameState.history.pop();
+            const piece = gameState.pieces.find(p => p.id === last.pieceId);
+            if (piece) {
+                piece.x = last.fromX;
+                piece.y = last.fromY;
+                gameState.moveCount--;
+                gameState.remainingSteps++;
+                clearHint();
+                clearSelection();
+                renderPieces(true);
+                updateUI();
+            }
         }
 
         function checkWin() {
-            const caoCao = pieces.find(p => p.type === 'CAO_CAO');
-            
-            if (caoCao && caoCao.x === 1 && caoCao.y === 3) {
-                showWin();
-                return true;
+            const caocao = gameState.pieces.find(p => p.type === 'caocao');
+            if (caocao && caocao.x === 1 && caocao.y === 3) {
+                gameState.isPlaying = false;
+                showWinModal();
             }
-            return false;
         }
 
-        function showWin() {
-            completedLevels.add(currentLevel);
-            saveProgress();
+        function showWinModal() {
+            document.getElementById('winMoves').textContent = gameState.moveCount;
+            document.getElementById('winTime').textContent = timerEl.textContent;
+            winModal.classList.add('show');
+        }
+
+        function updateUI() {
+            moveCountEl.textContent = gameState.moveCount;
+            remainingStepsEl.textContent = gameState.remainingSteps;
             
-            document.getElementById('finalMoves').textContent = moveCount;
-            document.getElementById('winModal').classList.add('show');
+            remainingStepsStat.classList.remove('warning', 'danger');
+            if (gameState.remainingSteps <= 10) {
+                remainingStepsStat.classList.add('danger');
+            } else if (gameState.remainingSteps <= 20) {
+                remainingStepsStat.classList.add('warning');
+            }
         }
 
-        function hideWin() {
-            document.getElementById('winModal').classList.remove('show');
+        function startTimer() {
+            setInterval(() => {
+                if (!gameState.isPlaying) return;
+                const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+                const mins = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const secs = (elapsed % 60).toString().padStart(2, '0');
+                timerEl.textContent = `${mins}:${secs}`;
+            }, 1000);
         }
 
-        function nextLevel() {
-            hideWin();
-            if (currentLevel < 20) {
-                loadLevel(currentLevel + 1);
+        function checkGameOver() {
+            if (gameState.remainingSteps <= 0 && gameState.isPlaying) {
+                alert('游戏结束！步数已用完，请观看广告获取更多步数。');
+            }
+        }
+
+        function watchAd(steps) {
+            // 模拟观看广告
+            alert(`正在播放广告...\n广告结束后将获得 ${steps} 步！`);
+            
+            // 模拟广告播放延迟
+            setTimeout(() => {
+                gameState.remainingSteps += steps;
+                gameState.maxSteps += steps;
+                updateUI();
+                alert(`恭喜！获得 ${steps} 步！`);
+            }, 1000);
+        }
+
+        function clearHint() {
+            if (gameState.hintPiece !== null) {
+                const el = board.querySelector(`[data-id="${gameState.hintPiece}"]`);
+                if (el) el.classList.remove('hint');
+                gameState.hintPiece = null;
+            }
+        }
+
+        function showHint() {
+            clearHint();
+            
+            // 简单提示：找到可以移动的棋子
+            const movablePieces = [];
+            
+            for (const piece of gameState.pieces) {
+                const moves = getValidMoves(piece);
+                if (moves.length > 0) {
+                    movablePieces.push({ piece, moves });
+                }
+            }
+            
+            if (movablePieces.length > 0) {
+                // 优先提示曹操的移动
+                const caocaoMove = movablePieces.find(m => m.piece.type === 'caocao');
+                const target = caocaoMove || movablePieces[0];
+                
+                gameState.hintPiece = target.piece.id;
+                const el = board.querySelector(`[data-id="${target.piece.id}"]`);
+                if (el) el.classList.add('hint');
+                
+                // 3秒后自动清除提示
+                setTimeout(clearHint, 3000);
             } else {
-                showLevelSelect();
+                alert('当前没有可移动的棋子！');
             }
         }
 
-        function resetLevel() {
-            loadLevel(currentLevel);
+        function getValidMoves(piece) {
+            const moves = [];
+            const size = PIECE_SIZES[piece.type];
+            const directions = [
+                { dx: -1, dy: 0 },
+                { dx: 1, dy: 0 },
+                { dx: 0, dy: -1 },
+                { dx: 0, dy: 1 }
+            ];
+            
+            for (const dir of directions) {
+                const newX = piece.x + dir.dx;
+                const newY = piece.y + dir.dy;
+                
+                if (newX < 0 || newX + size.width > 4) continue;
+                if (newY < 0 || newY + size.height > 5) continue;
+                
+                let canMove = true;
+                for (const other of gameState.pieces) {
+                    if (other.id === piece.id) continue;
+                    const otherSize = PIECE_SIZES[other.type];
+                    
+                    if (newX < other.x + otherSize.width &&
+                        newX + size.width > other.x &&
+                        newY < other.y + otherSize.height &&
+                        newY + size.height > other.y) {
+                        canMove = false;
+                        break;
+                    }
+                }
+                
+                if (canMove) {
+                    moves.push({ x: newX, y: newY });
+                }
+            }
+            
+            return moves;
+        }
+
+        function showLevelModal() {
+            const levelModal = document.getElementById('levelModal');
+            const levelGrid = document.getElementById('levelGrid');
+            
+            // 清空现有内容
+            levelGrid.innerHTML = '';
+            
+            // 生成关卡按钮
+            LEVELS.forEach((level, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'level-btn' + (index === gameState.currentLevel ? ' current' : '');
+                btn.innerHTML = `<span>${index + 1}</span><span class="level-name">${level.name}</span>`;
+                btn.addEventListener('click', () => {
+                    hideLevelModal();
+                    loadLevel(index);
+                });
+                levelGrid.appendChild(btn);
+            });
+            
+            levelModal.classList.add('show');
+        }
+
+        function hideLevelModal() {
+            document.getElementById('levelModal').classList.remove('show');
         }
 
         init();
