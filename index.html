@@ -498,329 +498,329 @@
 
     <script>
         const LEVELS = [
-            {
-                name: '横刀立马',
-                minSteps: 81,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 1, y: 2 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 1, y: 3, name: '卒' },
-                    { type: 'soldier', x: 2, y: 3, name: '甲' },
-                    { type: 'soldier', x: 3, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '指挥若定',
-                minSteps: 70,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 1, y: 2 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'soldier', x: 0, y: 2, name: '兵' },
-                    { type: 'soldier', x: 3, y: 2, name: '卒' },
-                    { type: 'soldier', x: 0, y: 3, name: '甲' },
-                    { type: 'soldier', x: 3, y: 3, name: '乙' },
-                    { type: 'soldier', x: 1, y: 3, name: '兵' },
-                    { type: 'soldier', x: 2, y: 3, name: '卒' }
-                ]
-            },
-            {
-                name: '将拥曹营',
-                minSteps: 72,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 1, y: 2 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'soldier', x: 3, y: 2, name: '兵' },
-                    { type: 'soldier', x: 0, y: 4, name: '卒' },
-                    { type: 'soldier', x: 1, y: 3, name: '甲' },
-                    { type: 'soldier', x: 2, y: 3, name: '乙' },
-                    { type: 'soldier', x: 3, y: 3, name: '兵' }
-                ]
-            },
-            {
-                name: '齐头并进',
-                minSteps: 60,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 0, y: 4 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 2, y: 4, name: '兵' },
-                    { type: 'soldier', x: 3, y: 4, name: '卒' },
-                    { type: 'soldier', x: 1, y: 2, name: '甲' },
-                    { type: 'soldier', x: 2, y: 2, name: '乙' }
-                ]
-            },
-            {
-                name: '兵分三路',
-                minSteps: 100,
-                pieces: [
-                    { type: 'caocao', x: 0, y: 0 },
-                    { type: 'guanyu', x: 1, y: 2 },
-                    { type: 'general', x: 2, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 2, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 0, y: 2, name: '兵' },
-                    { type: 'soldier', x: 0, y: 3, name: '卒' },
-                    { type: 'soldier', x: 1, y: 3, name: '甲' },
-                    { type: 'soldier', x: 0, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '屯兵东路',
-                minSteps: 85,
-                pieces: [
-                    { type: 'caocao', x: 0, y: 0 },
-                    { type: 'guanyu', x: 0, y: 2 },
-                    { type: 'general', x: 2, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'soldier', x: 2, y: 2, name: '兵' },
-                    { type: 'soldier', x: 3, y: 2, name: '卒' },
-                    { type: 'soldier', x: 2, y: 3, name: '甲' },
-                    { type: 'soldier', x: 3, y: 3, name: '乙' },
-                    { type: 'soldier', x: 2, y: 4, name: '兵' },
-                    { type: 'soldier', x: 3, y: 4, name: '卒' }
-                ]
-            },
-            {
-                name: '左右布兵',
-                minSteps: 78,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 1, y: 2 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'soldier', x: 0, y: 2, name: '兵' },
-                    { type: 'soldier', x: 0, y: 3, name: '卒' },
-                    { type: 'soldier', x: 3, y: 2, name: '甲' },
-                    { type: 'soldier', x: 3, y: 3, name: '乙' },
-                    { type: 'soldier', x: 1, y: 3, name: '兵' },
-                    { type: 'soldier', x: 2, y: 3, name: '卒' }
-                ]
-            },
-            {
-                name: '前挡后阻',
-                minSteps: 88,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 0, y: 2 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 2, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 1, y: 2, name: '卒' },
-                    { type: 'soldier', x: 1, y: 3, name: '甲' },
-                    { type: 'soldier', x: 2, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '兵临城下',
-                minSteps: 65,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 1, y: 3 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 1, y: 2, name: '兵' },
-                    { type: 'soldier', x: 2, y: 2, name: '卒' },
-                    { type: 'soldier', x: 0, y: 4, name: '甲' },
-                    { type: 'soldier', x: 3, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '层层设防',
-                minSteps: 95,
-                pieces: [
-                    { type: 'caocao', x: 0, y: 0 },
-                    { type: 'guanyu', x: 0, y: 2 },
-                    { type: 'general', x: 2, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 2, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 1, y: 2, name: '卒' },
-                    { type: 'soldier', x: 1, y: 3, name: '甲' },
-                    { type: 'soldier', x: 1, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '水泄不通',
-                minSteps: 75,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 0, y: 4 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 2, y: 4, name: '兵' },
-                    { type: 'soldier', x: 3, y: 4, name: '卒' },
-                    { type: 'soldier', x: 1, y: 2, name: '甲' },
-                    { type: 'soldier', x: 2, y: 2, name: '乙' }
-                ]
-            },
-            {
-                name: '四路进兵',
-                minSteps: 68,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 1, y: 2 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'soldier', x: 0, y: 2, name: '兵' },
-                    { type: 'soldier', x: 0, y: 3, name: '卒' },
-                    { type: 'soldier', x: 3, y: 2, name: '甲' },
-                    { type: 'soldier', x: 3, y: 3, name: '乙' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 3, y: 4, name: '卒' }
-                ]
-            },
-            {
-                name: '插翅难飞',
-                minSteps: 82,
-                pieces: [
-                    { type: 'caocao', x: 0, y: 0 },
-                    { type: 'guanyu', x: 2, y: 0 },
-                    { type: 'general', x: 0, y: 2, name: '张' },
-                    { type: 'general', x: 1, y: 2, name: '赵' },
-                    { type: 'general', x: 2, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 1, y: 4, name: '卒' },
-                    { type: 'soldier', x: 2, y: 4, name: '甲' },
-                    { type: 'soldier', x: 3, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '重重包围',
-                minSteps: 90,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 1 },
-                    { type: 'guanyu', x: 1, y: 0 },
-                    { type: 'general', x: 0, y: 1, name: '张' },
-                    { type: 'general', x: 3, y: 1, name: '赵' },
-                    { type: 'general', x: 0, y: 3, name: '马' },
-                    { type: 'general', x: 3, y: 3, name: '黄' },
-                    { type: 'soldier', x: 1, y: 3, name: '兵' },
-                    { type: 'soldier', x: 2, y: 3, name: '卒' },
-                    { type: 'soldier', x: 1, y: 4, name: '甲' },
-                    { type: 'soldier', x: 2, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '瓮中之鳖',
-                minSteps: 77,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 1 },
-                    { type: 'guanyu', x: 1, y: 3 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 1, y: 0, name: '兵' },
-                    { type: 'soldier', x: 2, y: 0, name: '卒' },
-                    { type: 'soldier', x: 0, y: 4, name: '甲' },
-                    { type: 'soldier', x: 3, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '守株待兔',
-                minSteps: 70,
-                pieces: [
-                    { type: 'caocao', x: 0, y: 0 },
-                    { type: 'guanyu', x: 2, y: 0 },
-                    { type: 'general', x: 0, y: 2, name: '张' },
-                    { type: 'general', x: 1, y: 2, name: '赵' },
-                    { type: 'soldier', x: 2, y: 2, name: '兵' },
-                    { type: 'soldier', x: 3, y: 2, name: '卒' },
-                    { type: 'soldier', x: 2, y: 3, name: '甲' },
-                    { type: 'soldier', x: 3, y: 3, name: '乙' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 1, y: 4, name: '卒' }
-                ]
-            },
-            {
-                name: '调兵遣将',
-                minSteps: 85,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 0 },
-                    { type: 'guanyu', x: 0, y: 3 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 2, y: 3, name: '兵' },
-                    { type: 'soldier', x: 3, y: 3, name: '卒' },
-                    { type: 'soldier', x: 1, y: 2, name: '甲' },
-                    { type: 'soldier', x: 2, y: 2, name: '乙' }
-                ]
-            },
-            {
-                name: '围魏救赵',
-                minSteps: 92,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 2 },
-                    { type: 'guanyu', x: 1, y: 0 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 1, y: 4, name: '卒' },
-                    { type: 'soldier', x: 2, y: 4, name: '甲' },
-                    { type: 'soldier', x: 3, y: 4, name: '乙' }
-                ]
-            },
-            {
-                name: '声东击西',
-                minSteps: 80,
-                pieces: [
-                    { type: 'caocao', x: 0, y: 0 },
-                    { type: 'guanyu', x: 2, y: 2 },
-                    { type: 'general', x: 2, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 1, y: 2, name: '黄' },
-                    { type: 'soldier', x: 0, y: 4, name: '兵' },
-                    { type: 'soldier', x: 1, y: 4, name: '卒' },
-                    { type: 'soldier', x: 2, y: 3, name: '甲' },
-                    { type: 'soldier', x: 3, y: 3, name: '乙' }
-                ]
-            },
-            {
-                name: '走为上计',
-                minSteps: 100,
-                pieces: [
-                    { type: 'caocao', x: 1, y: 3 },
-                    { type: 'guanyu', x: 1, y: 0 },
-                    { type: 'general', x: 0, y: 0, name: '张' },
-                    { type: 'general', x: 3, y: 0, name: '赵' },
-                    { type: 'general', x: 0, y: 2, name: '马' },
-                    { type: 'general', x: 3, y: 2, name: '黄' },
-                    { type: 'soldier', x: 1, y: 2, name: '兵' },
-                    { type: 'soldier', x: 2, y: 2, name: '卒' },
-                    { type: 'soldier', x: 0, y: 4, name: '甲' },
-                    { type: 'soldier', x: 3, y: 4, name: '乙' }
-                ]
-            }
-        ];
-
-        const PIECE_SIZES = {
+              {
+                  name: '初出茅庐',
+                  minSteps: 30,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 1, y: 2 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'soldier', x: 0, y: 2, name: '兵' },
+                      { type: 'soldier', x: 0, y: 3, name: '卒' },
+                      { type: 'soldier', x: 3, y: 2, name: '甲' },
+                      { type: 'soldier', x: 3, y: 3, name: '乙' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 3, y: 4, name: '卒' }
+                  ]
+              },
+              {
+                  name: '横刀立马',
+                  minSteps: 81,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 1, y: 2 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 1, y: 3, name: '卒' },
+                      { type: 'soldier', x: 2, y: 3, name: '甲' },
+                      { type: 'soldier', x: 3, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '指挥若定',
+                  minSteps: 70,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 1, y: 2 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'soldier', x: 0, y: 2, name: '兵' },
+                      { type: 'soldier', x: 3, y: 2, name: '卒' },
+                      { type: 'soldier', x: 0, y: 3, name: '甲' },
+                      { type: 'soldier', x: 3, y: 3, name: '乙' },
+                      { type: 'soldier', x: 1, y: 3, name: '兵' },
+                      { type: 'soldier', x: 2, y: 3, name: '卒' }
+                  ]
+              },
+              {
+                  name: '将拥曹营',
+                  minSteps: 72,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 1, y: 2 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'soldier', x: 3, y: 2, name: '兵' },
+                      { type: 'soldier', x: 0, y: 4, name: '卒' },
+                      { type: 'soldier', x: 1, y: 3, name: '甲' },
+                      { type: 'soldier', x: 2, y: 3, name: '乙' },
+                      { type: 'soldier', x: 3, y: 3, name: '兵' }
+                  ]
+              },
+              {
+                  name: '齐头并进',
+                  minSteps: 60,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 0, y: 4 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 2, y: 4, name: '兵' },
+                      { type: 'soldier', x: 3, y: 4, name: '卒' },
+                      { type: 'soldier', x: 1, y: 2, name: '甲' },
+                      { type: 'soldier', x: 2, y: 2, name: '乙' }
+                  ]
+              },
+              {
+                  name: '兵分三路',
+                  minSteps: 100,
+                  pieces: [
+                      { type: 'caocao', x: 0, y: 0 },
+                      { type: 'guanyu', x: 1, y: 2 },
+                      { type: 'general', x: 2, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 2, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 0, y: 2, name: '兵' },
+                      { type: 'soldier', x: 0, y: 3, name: '卒' },
+                      { type: 'soldier', x: 1, y: 3, name: '甲' },
+                      { type: 'soldier', x: 0, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '屯兵东路',
+                  minSteps: 85,
+                  pieces: [
+                      { type: 'caocao', x: 0, y: 0 },
+                      { type: 'guanyu', x: 0, y: 2 },
+                      { type: 'general', x: 2, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'soldier', x: 2, y: 2, name: '兵' },
+                      { type: 'soldier', x: 3, y: 2, name: '卒' },
+                      { type: 'soldier', x: 2, y: 3, name: '甲' },
+                      { type: 'soldier', x: 3, y: 3, name: '乙' },
+                      { type: 'soldier', x: 2, y: 4, name: '兵' },
+                      { type: 'soldier', x: 3, y: 4, name: '卒' }
+                  ]
+              },
+              {
+                  name: '左右布兵',
+                  minSteps: 78,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 1, y: 2 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'soldier', x: 0, y: 2, name: '兵' },
+                      { type: 'soldier', x: 0, y: 3, name: '卒' },
+                      { type: 'soldier', x: 3, y: 2, name: '甲' },
+                      { type: 'soldier', x: 3, y: 3, name: '乙' },
+                      { type: 'soldier', x: 1, y: 3, name: '兵' },
+                      { type: 'soldier', x: 2, y: 3, name: '卒' }
+                  ]
+              },
+              {
+                  name: '前挡后阻',
+                  minSteps: 88,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 0, y: 2 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 2, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 1, y: 2, name: '卒' },
+                      { type: 'soldier', x: 1, y: 3, name: '甲' },
+                      { type: 'soldier', x: 2, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '兵临城下',
+                  minSteps: 65,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 1, y: 3 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 1, y: 2, name: '兵' },
+                      { type: 'soldier', x: 2, y: 2, name: '卒' },
+                      { type: 'soldier', x: 0, y: 4, name: '甲' },
+                      { type: 'soldier', x: 3, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '层层设防',
+                  minSteps: 95,
+                  pieces: [
+                      { type: 'caocao', x: 0, y: 0 },
+                      { type: 'guanyu', x: 0, y: 2 },
+                      { type: 'general', x: 2, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 2, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 1, y: 2, name: '卒' },
+                      { type: 'soldier', x: 1, y: 3, name: '甲' },
+                      { type: 'soldier', x: 1, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '水泄不通',
+                  minSteps: 75,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 0, y: 4 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 2, y: 4, name: '兵' },
+                      { type: 'soldier', x: 3, y: 4, name: '卒' },
+                      { type: 'soldier', x: 1, y: 2, name: '甲' },
+                      { type: 'soldier', x: 2, y: 2, name: '乙' }
+                  ]
+              },
+              {
+                  name: '四路进兵',
+                  minSteps: 68,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 1, y: 2 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'soldier', x: 0, y: 2, name: '兵' },
+                      { type: 'soldier', x: 0, y: 3, name: '卒' },
+                      { type: 'soldier', x: 3, y: 2, name: '甲' },
+                      { type: 'soldier', x: 3, y: 3, name: '乙' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 3, y: 4, name: '卒' }
+                  ]
+              },
+              {
+                  name: '插翅难飞',
+                  minSteps: 82,
+                  pieces: [
+                      { type: 'caocao', x: 0, y: 0 },
+                      { type: 'guanyu', x: 2, y: 0 },
+                      { type: 'general', x: 0, y: 2, name: '张' },
+                      { type: 'general', x: 1, y: 2, name: '赵' },
+                      { type: 'general', x: 2, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 1, y: 4, name: '卒' },
+                      { type: 'soldier', x: 2, y: 4, name: '甲' },
+                      { type: 'soldier', x: 3, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '重重包围',
+                  minSteps: 90,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 1 },
+                      { type: 'guanyu', x: 1, y: 0 },
+                      { type: 'general', x: 0, y: 1, name: '张' },
+                      { type: 'general', x: 3, y: 1, name: '赵' },
+                      { type: 'general', x: 0, y: 3, name: '马' },
+                      { type: 'general', x: 3, y: 3, name: '黄' },
+                      { type: 'soldier', x: 1, y: 3, name: '兵' },
+                      { type: 'soldier', x: 2, y: 3, name: '卒' },
+                      { type: 'soldier', x: 1, y: 4, name: '甲' },
+                      { type: 'soldier', x: 2, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '瓮中之鳖',
+                  minSteps: 77,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 1 },
+                      { type: 'guanyu', x: 1, y: 3 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 1, y: 0, name: '兵' },
+                      { type: 'soldier', x: 2, y: 0, name: '卒' },
+                      { type: 'soldier', x: 0, y: 4, name: '甲' },
+                      { type: 'soldier', x: 3, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '守株待兔',
+                  minSteps: 70,
+                  pieces: [
+                      { type: 'caocao', x: 0, y: 0 },
+                      { type: 'guanyu', x: 2, y: 0 },
+                      { type: 'general', x: 0, y: 2, name: '张' },
+                      { type: 'general', x: 1, y: 2, name: '赵' },
+                      { type: 'soldier', x: 2, y: 2, name: '兵' },
+                      { type: 'soldier', x: 3, y: 2, name: '卒' },
+                      { type: 'soldier', x: 2, y: 3, name: '甲' },
+                      { type: 'soldier', x: 3, y: 3, name: '乙' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 1, y: 4, name: '卒' }
+                  ]
+              },
+              {
+                  name: '调兵遣将',
+                  minSteps: 85,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 0 },
+                      { type: 'guanyu', x: 0, y: 3 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 2, y: 3, name: '兵' },
+                      { type: 'soldier', x: 3, y: 3, name: '卒' },
+                      { type: 'soldier', x: 1, y: 2, name: '甲' },
+                      { type: 'soldier', x: 2, y: 2, name: '乙' }
+                  ]
+              },
+              {
+                  name: '围魏救赵',
+                  minSteps: 92,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 2 },
+                      { type: 'guanyu', x: 1, y: 0 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 0, y: 4, name: '兵' },
+                      { type: 'soldier', x: 1, y: 4, name: '卒' },
+                      { type: 'soldier', x: 2, y: 4, name: '甲' },
+                      { type: 'soldier', x: 3, y: 4, name: '乙' }
+                  ]
+              },
+              {
+                  name: '走为上计',
+                  minSteps: 100,
+                  pieces: [
+                      { type: 'caocao', x: 1, y: 3 },
+                      { type: 'guanyu', x: 1, y: 0 },
+                      { type: 'general', x: 0, y: 0, name: '张' },
+                      { type: 'general', x: 3, y: 0, name: '赵' },
+                      { type: 'general', x: 0, y: 2, name: '马' },
+                      { type: 'general', x: 3, y: 2, name: '黄' },
+                      { type: 'soldier', x: 1, y: 2, name: '兵' },
+                      { type: 'soldier', x: 2, y: 2, name: '卒' },
+                      { type: 'soldier', x: 0, y: 4, name: '甲' },
+                      { type: 'soldier', x: 3, y: 4, name: '乙' }
+                  ]
+              }
+          ];
+          
+          const PIECE_SIZES = {
             caocao: { width: 2, height: 2 },
             guanyu: { width: 2, height: 1 },
             general: { width: 1, height: 2 },
@@ -900,7 +900,7 @@
                     el = document.createElement('div');
                     el.className = `piece ${piece.type}`;
                     el.dataset.id = piece.id;
-                    el.textContent = piece.name || (piece.type === 'caocao' ? '曹操' : '曹');
+                    el.textContent = piece.name || (piece.type === 'caocao' ? '曹操' : (piece.type === 'guanyu' ? '关羽' : '曹'));
                     board.appendChild(el);
                 }
                 
