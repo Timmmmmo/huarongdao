@@ -464,6 +464,7 @@
         <button class="btn btn-hint" id="hintBtn">提示</button>
         <button class="btn btn-primary" id="resetBtn">重新开始</button>
         <button class="btn btn-secondary" id="levelBtn">选关</button>
+          <button class="btn btn-secondary" id="settingsBtn">⚙️ 设置</button>
     </div>
     
     <div class="controls">
@@ -495,6 +496,95 @@
             <button class="level-close" id="levelCloseBtn">关闭</button>
         </div>
     </div>
+
+      <!-- 抖音风格设置弹窗 -->
+      <div class="settings-overlay" id="settingsOverlay"></div>
+      <div class="settings-panel" id="settingsPanel">
+          <!-- 顶部拖动条 -->
+          <div class="settings-handle">
+              <div class="settings-handle-bar"></div>
+          </div>
+
+          <!-- 标题区域 -->
+          <div class="settings-header">
+              <div class="settings-header-title">设置</div>
+              <div class="settings-header-close" id="settingsCloseBtn">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M18 6L6 18M6 6l12 12" stroke="#666" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+              </div>
+          </div>
+
+          <!-- 设置内容区域 -->
+          <div class="settings-body">
+              <!-- 音效设置组 -->
+              <div class="settings-group">
+                  <div class="settings-group-title">音效设置</div>
+                  
+                  <div class="settings-item-douyin">
+                      <div class="settings-item-left">
+                          <div class="settings-item-icon">🎵</div>
+                          <div class="settings-item-text">
+                              <div class="settings-item-title">背景音乐</div>
+                              <div class="settings-item-desc">轻柔的古风旋律</div>
+                          </div>
+                      </div>
+                      <div class="settings-switch" id="musicSwitch">
+                          <div class="settings-switch-slider"></div>
+                      </div>
+                  </div>
+
+                  <div class="settings-item-douyin">
+                      <div class="settings-item-left">
+                          <div class="settings-item-icon">🔊</div>
+                          <div class="settings-item-text">
+                              <div class="settings-item-title">游戏音效</div>
+                              <div class="settings-item-desc">移动、胜利、失败等音效</div>
+                          </div>
+                      </div>
+                      <div class="settings-switch" id="soundSwitch">
+                          <div class="settings-switch-slider"></div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- 关于设置组 -->
+              <div class="settings-group">
+                  <div class="settings-group-title">关于</div>
+                  
+                  <div class="settings-item-douyin settings-item-info">
+                      <div class="settings-item-left">
+                          <div class="settings-item-icon">🎮</div>
+                          <div class="settings-item-text">
+                              <div class="settings-item-title">三国华容道</div>
+                              <div class="settings-item-desc">经典益智游戏</div>
+                          </div>
+                      </div>
+                  </div>
+
+                  <div class="settings-item-douyin settings-item-info">
+                      <div class="settings-item-left">
+                          <div class="settings-item-icon">👨‍💻</div>
+                          <div class="settings-item-text">
+                              <div class="settings-item-title">开发者</div>
+                              <div class="settings-item-desc">游骑游戏</div>
+                          </div>
+                      </div>
+                  </div>
+
+                  <div class="settings-item-douyin settings-item-info">
+                      <div class="settings-item-left">
+                          <div class="settings-item-icon">📱</div>
+                          <div class="settings-item-text">
+                              <div class="settings-item-title">版本号</div>
+                              <div class="settings-item-desc">v1.0.0</div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+
 
     <script>
         const LEVELS = [
@@ -855,14 +945,58 @@
             freeHintLimit: 2
         };
 
-        // 音效管理器
+        // 音效和音乐管理器
         const SoundManager = {
             sounds: {},
             enabled: true,
+            musicEnabled: true,
+            audioContext: null,
+            musicOscillator: null,
+            musicGain: null,
+            isPlaying: false,
 
             init: function() {
                 // 创建音频上下文
                 this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+                // 从本地存储加载设置
+                this.loadSettings();
+            },
+
+            loadSettings: function() {
+                const savedSound = localStorage.getItem('huarongdao_sound');
+                const savedMusic = localStorage.getItem('huarongdao_music');
+
+                if (savedSound !== null) {
+                    this.enabled = savedSound === 'true';
+                }
+                if (savedMusic !== null) {
+                    this.musicEnabled = savedMusic === 'true';
+                }
+            },
+
+            saveSettings: function() {
+                localStorage.setItem('huarongdao_sound', this.enabled);
+                localStorage.setItem('huarongdao_music', this.musicEnabled);
+            },
+
+            toggleSound: function() {
+                this.enabled = !this.enabled;
+                this.saveSettings();
+                return this.enabled;
+            },
+
+            toggleMusic: function() {
+                this.musicEnabled = !this.musicEnabled;
+                this.saveSettings();
+
+                if (this.musicEnabled) {
+                    this.startBackgroundMusic();
+                } else {
+                    this.stopBackgroundMusic();
+                }
+
+                return this.musicEnabled;
             },
 
             play: function(soundName) {
@@ -888,6 +1022,87 @@
                     }
                 } catch(e) {
                     console.log('Sound error:', e);
+                }
+            },
+
+            startBackgroundMusic: function() {
+                if (!this.musicEnabled || this.isPlaying) return;
+
+                try {
+                    // 创建音乐振荡器和增益节点
+                    this.musicOscillator = this.audioContext.createOscillator();
+                    this.musicGain = this.audioContext.createGain();
+
+                    // 连接节点
+                    this.musicOscillator.connect(this.musicGain);
+                    this.musicGain.connect(this.audioContext.destination);
+
+                    // 设置音量(较低)
+                    this.musicGain.gain.value = 0.05;
+
+                    // 播放简单的背景旋律循环
+                    this.playBackgroundMelody();
+                    this.isPlaying = true;
+                } catch(e) {
+                    console.log('Music error:', e);
+                }
+            },
+
+            playBackgroundMelody: function() {
+                if (!this.musicEnabled || !this.musicOscillator) return;
+
+                // 简单的背景音乐旋律
+                const melody = [
+                    { note: 262, duration: 0.5 },  // C4
+                    { note: 294, duration: 0.5 },  // D4
+                    { note: 330, duration: 0.5 },  // E4
+                    { note: 349, duration: 0.5 },  // F4
+                    { note: 392, duration: 0.5 },  // G4
+                    { note: 349, duration: 0.5 },  // F4
+                    { note: 330, duration: 0.5 },  // E4
+                    { note: 294, duration: 0.5 },  // D4
+                ];
+
+                let time = this.audioContext.currentTime;
+                const loopDuration = melody.reduce((sum, note) => sum + note.duration, 0);
+
+                melody.forEach((note, index) => {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc.frequency.value = note.note;
+                    osc.type = 'sine';
+
+                    gain.gain.setValueAtTime(0, time);
+                    gain.gain.linearRampToValueAtTime(0.05, time + 0.01);
+                    gain.gain.linearRampToValueAtTime(0, time + note.duration);
+
+                    osc.start(time);
+                    osc.stop(time + note.duration);
+
+                    time += note.duration;
+                });
+
+                // 循环播放
+                if (this.musicEnabled) {
+                    setTimeout(() => {
+                        this.playBackgroundMelody();
+                    }, loopDuration * 1000);
+                }
+            },
+
+            stopBackgroundMusic: function() {
+                this.isPlaying = false;
+                if (this.musicOscillator) {
+                    try {
+                        this.musicOscillator.stop();
+                    } catch(e) {
+                        // 忽略错误
+                    }
+                    this.musicOscillator = null;
                 }
             },
 
@@ -1003,6 +1218,27 @@
             
             // 选关界面事件
             document.getElementById('levelCloseBtn').addEventListener('click', hideLevelModal);
+
+              // 设置界面事件
+              document.getElementById('settingsBtn').addEventListener('click', showSettingsModal);
+              document.getElementById('settingsCloseBtn').addEventListener('click', hideSettingsModal);
+              document.getElementById('settingsOverlay').addEventListener('click', hideSettingsModal);
+              document.getElementById('musicSwitch').addEventListener('click', toggleMusic);
+              document.getElementById('soundSwitch').addEventListener('click', toggleSound);
+
+              // 设置界面事件
+              document.getElementById('settingsBtn').addEventListener('click', showSettingsModal);
+              document.getElementById('settingsCloseBtn').addEventListener('click', hideSettingsModal);
+              document.getElementById('settingsOverlay').addEventListener('click', hideSettingsModal);
+              document.getElementById('musicSwitch').addEventListener('click', toggleMusic);
+              document.getElementById('soundSwitch').addEventListener('click', toggleSound);
+
+              // 设置界面事件
+              document.getElementById('settingsBtn').addEventListener('click', showSettingsModal);
+              document.getElementById('settingsCloseBtn').addEventListener('click', hideSettingsModal);
+              document.getElementById('settingsOverlay').addEventListener('click', hideSettingsModal);
+              document.getElementById('musicSwitch').addEventListener('click', toggleMusic);
+              document.getElementById('soundSwitch').addEventListener('click', toggleSound);
         }
 
         function handleStart(e) {
