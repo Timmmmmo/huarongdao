@@ -850,7 +850,71 @@
             startX: 0,
             startY: 0,
             currentX: 0,
-            currentY: 0
+            currentY: 0,
+            hintCount: 0,
+            freeHintLimit: 2
+        };
+
+        // 音效管理器
+        const SoundManager = {
+            sounds: {},
+            enabled: true,
+
+            init: function() {
+                // 创建音频上下文
+                this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            },
+
+            play: function(soundName) {
+                if (!this.enabled) return;
+
+                try {
+                    switch(soundName) {
+                        case 'move':
+                            this.playTone(400, 0.1, 'sine');
+                            break;
+                        case 'win':
+                            this.playMelody([523, 659, 784, 1047], 0.2);
+                            break;
+                        case 'lose':
+                            this.playMelody([392, 349, 330, 294], 0.3);
+                            break;
+                        case 'hint':
+                            this.playTone(600, 0.15, 'sine');
+                            break;
+                        case 'click':
+                            this.playTone(500, 0.05, 'sine');
+                            break;
+                    }
+                } catch(e) {
+                    console.log('Sound error:', e);
+                }
+            },
+
+            playTone: function(frequency, duration, type = 'sine') {
+                const oscillator = this.audioContext.createOscillator();
+                const gainNode = this.audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(this.audioContext.destination);
+
+                oscillator.frequency.value = frequency;
+                oscillator.type = type;
+
+                gainNode.gain.setValueAtTime(0.3, this.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + duration);
+
+                oscillator.start(this.audioContext.currentTime);
+                oscillator.stop(this.audioContext.currentTime + duration);
+            },
+
+            playMelody: function(frequencies, noteDuration) {
+                frequencies.forEach((freq, index) => {
+                    setTimeout(() => {
+                        this.playTone(freq, noteDuration);
+                    }, index * noteDuration * 1000);
+                });
+            }
         };
 
         const board = document.getElementById('board');
